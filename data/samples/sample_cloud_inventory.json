@@ -1,0 +1,18 @@
+{
+  "provider": "neutral_cloud",
+  "instances": [
+    {
+      "instance_id": "i-0987654321fedcba0",
+      "name": "prod-db-cluster-01.internal",
+      "private_ip": "10.0.2.50",
+      "public_ip": "54.210.10.20",
+      "instance_type": "t3.large",
+      "state": "running",
+      "os": "Ubuntu 22.04 LTS",
+      "tags": {
+        "env": "production",
+        "role": "database"
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "asset_count": 10,
+    "node_count": 65,
+    "edge_count": 99,
+    "twin_construction_time_sec": 0.0,
+    "graph_construction_time_sec": 0.00117,
+    "reachability_calculation_time_sec": 0.0,
+    "bfs_time_sec": 0.00401,
+    "dijkstra_time_sec": 0.00211,
+    "q_learning_training_time_sec": 0.001,
+    "q_learning_evaluation_time_sec": 0.0,
+    "total_benchmark_time_sec": 0.0083
+  },
+  {
+    "asset_count": 25,
+    "node_count": 160,
+    "edge_count": 323,
+    "twin_construction_time_sec": 0.0,
+    "graph_construction_time_sec": 0.032,
+    "reachability_calculation_time_sec": 0.0,
+    "bfs_time_sec": 0.01089,
+    "dijkstra_time_sec": 0.01463,
+    "q_learning_training_time_sec": 0.0071,
+    "q_learning_evaluation_time_sec": 0.00089,
+    "total_benchmark_time_sec": 0.0655
+  },
+  {
+    "asset_count": 50,
+    "node_count": 318,
+    "edge_count": 896,
+    "twin_construction_time_sec": 0.0,
+    "graph_construction_time_sec": 0.02451,
+    "reachability_calculation_time_sec": 0.0,
+    "bfs_time_sec": 0.0484,
+    "dijkstra_time_sec": 0.05125,
+    "q_learning_training_time_sec": 0.02676,
+    "q_learning_evaluation_time_sec": 0.0,
+    "total_benchmark_time_sec": 0.1509
+  },
+  {
+    "asset_count": 100,
+    "node_count": 635,
+    "edge_count": 2793,
+    "twin_construction_time_sec": 0.0,
+    "graph_construction_time_sec": 0.10535,
+    "reachability_calculation_time_sec": 0.0,
+    "bfs_time_sec": 0.20532,
+    "dijkstra_time_sec": 0.21497,
+    "q_learning_training_time_sec": 0.10563,
+    "q_learning_evaluation_time_sec": 0.001,
+    "total_benchmark_time_sec": 0.6323
+  },
+  {
+    "asset_count": 250,
+    "node_count": 1585,
+    "edge_count": 14483,
+    "twin_construction_time_sec": 0.0,
+    "graph_construction_time_sec": 0.65295,
+    "reachability_calculation_time_sec": 0.0,
+    "bfs_time_sec": 1.34657,
+    "dijkstra_time_sec": 1.35417,
+    "q_learning_training_time_sec": 0.6933,
+    "q_learning_evaluation_time_sec": 0.001,
+    "total_benchmark_time_sec": 4.048
+  }
+]

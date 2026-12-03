@@ -1,400 +1,220 @@
-# CyberTwinAI — AI-Powered Autonomous Cybersecurity Digital Twin
+# CyberTwinAI: A Cognitive Cybersecurity Digital Twin Platform
 
-## 1. Project Overview
+[![Python Version](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://www.python.org/)
+[![UI Framework](https://img.shields.io/badge/interface-Streamlit%201.62-red.svg)](https://streamlit.io/)
+[![Graph Analytics](https://img.shields.io/badge/graph-NetworkX%203.6-orange.svg)](https://networkx.org/)
+[![Cryptographic Guard](https://img.shields.io/badge/crypto-AES--256--GCM-green.svg)](https://cryptography.io/)
+[![License](https://img.shields.io/badge/license-Academic%20Evaluation-lightgrey.svg)]()
 
-CyberTwinAI builds a live, software-based "digital twin" of a small
-network. It discovers real devices on a lab network using Nmap,
-represents each device as a structured Python object, checks it
-against rule-based vulnerability signatures, calculates a numeric
-risk score, visualizes all of it in an interactive Streamlit
-dashboard, and represents everything as a Knowledge Graph for future
-modules to reason over.
+CyberTwinAI is an offline, research-grade cybersecurity digital twin platform designed for network topology discovery modeling, evidence-based vulnerability assessment, transparent deterministic risk intelligence, and offline reinforcement learning (RL) attack path simulation.
 
-This repository currently implements **Modules 1 through 6** of a
-larger planned system. No machine learning, attack-path analysis,
-simulation, or autonomous decision-making code exists yet — those are
-future modules, listed at the bottom of this file.
+---
 
-## 2. Architecture (full planned system)
+## 📌 1. Project Overview & Problem Statement
 
-```
-Network
-   |
-   v
-Discovery Engine        <-- IMPLEMENTED (Module 1)
-   |
-   v
-Digital Twin             <-- IMPLEMENTED (Module 2)
-   |
-   v
-Vulnerability Assessment   <-- IMPLEMENTED (Module 3, rule-based)
-   |
-   v
-Risk Assessment              <-- IMPLEMENTED (Module 4, rule-based)
-   |
-   v
-Dashboard                      <-- IMPLEMENTED (Module 5, visualization only)
-   |
-   v
-Knowledge Graph                  <-- IMPLEMENTED (Module 6, graph foundation only)
-   |
-   v
-Attack Path Analysis               <-- future
-   |
-   v
-Simulation                           <-- future
-   |
-   v
-Decision Engine / AI Agent             <-- future
-```
+Modern enterprise networks face rapid configuration shifts and expanding attack surfaces. Conventional static vulnerability scanners report isolated findings without topological context, while active penetration testing on production systems introduces operational hazards, downtime risks, and potential data corruption.
 
-## 3. Folder Structure
+**CyberTwinAI solves this problem by providing a non-destructive digital twin replica of the monitored network.** By ingesting offline Nmap XML scan snapshots or structured configuration files, the platform constructs an in-memory graph representing hosts, subnets, and listening services. Security analysts can evaluate reachability, simulate multi-hop lateral movement using offline Q-learning, benchmark AI traversal against classical shortest-path algorithms (BFS and Dijkstra), and test virtual defensive remediations—all without transmitting a single packet to real infrastructure.
+
+---
+
+## 🎯 2. Objectives & Key Features
+
+- **Ingestion & Data Quality:** Automated Nmap XML parsing with schema validation, 0-byte file detection, host deduplication, and atomic rollback on corrupt data.
+- **Digital Twin Modeling:** Graph-theoretic network topology construction using NetworkX, capturing Layer 2/3 reachability boundaries.
+- **Evidence-Based Vulnerability Assessment:** Tri-state finding classification (`CONFIRMED`, `POTENTIAL`, `UNVERIFIED`) tied to verified service banners and CPEs.
+- **Transparent Risk Scoring:** Bounded $0\text{--}100$ host risk formulation tracing vulnerability severity, port exposure, and critical service factors.
+- **Offline AI Attack Simulation:** Multi-agent Q-learning evaluating lateral movement with action masking, distinct endpoints, and structured timelines.
+- **Baseline Algorithm Comparison:** Direct benchmarking against Breadth-First Search (BFS) and Dijkstra's algorithm on identical endpoints.
+- **Least-Privilege RBAC:** Centralized role enforcement across `ADMIN`, `ANALYST`, and `VIEWER`, with automated data redaction for low-privilege users.
+- **Auditable Security & Reporting:** Self-contained executive HTML reports, sanitized CSV finding exports, AES-256-GCM state encryption, and append-only audit trails.
+
+---
+
+## 💻 3. Technology Stack
+
+| Layer | Technology | Version | Purpose in CyberTwinAI |
+|---|---|---|---|
+| **Language** | Python | 3.10 / 3.11 / 3.12 (Tested on 3.12.5) | Core platform logic, state modeling, and simulations |
+| **Frontend / Dashboard** | Streamlit | $\ge 1.28.0$ (Installed: 1.62.0) | Interactive SOC dashboard, controls, and session routing |
+| **Data Processing** | Pandas | $\ge 2.0.0$ (Installed: 3.0.5) | Tabular asset, vulnerability, and risk data transformations |
+| **Data Visualization** | Plotly | $\ge 5.17.0$ (Installed: 7.0.0) | Risk distribution charts, convergence curves, and topology graphs |
+| **Graph Modeling** | NetworkX | $\ge 3.0$ (Installed: 3.6.1) | Digital twin topology graph, BFS, and Dijkstra pathfinding |
+| **Cryptography** | Cryptography | $\ge 41.0.0$ (Installed: 50.0.2) | AES-256-GCM authenticated encryption for state snapshots |
+| **Persistence** | SQLite / MongoDB | Built-in / PyMongo $\ge 4.0.0$ | Relational history and document stores with automatic SQLite fallback |
+| **Testing** | Unittest | Standard Library | Automated unit, regression, and cross-feature integration test suite |
+
+---
+
+## 🏛️ 4. System Architecture
 
 ```
-CyberTwinAI/
-│
-├── backend/
-│   ├── discovery/            # Module 1: finds devices with Nmap
-│   │   ├── scanner.py         # runs nmap only
-│   │   ├── parser.py          # parses nmap XML only
-│   │   ├── database.py        # saves raw scan data only
-│   │   └── main.py            # orchestrates scan -> parse -> store
-│   │
-│   ├── twin/                  # Module 2: builds the Digital Twin
-│   │   ├── asset.py            # Asset data model (incl. risk_score, risk_level)
-│   │   ├── service.py          # Service data model
-│   │   ├── vulnerability.py    # Vulnerability data model
-│   │   ├── connection.py       # Connection data model (unused for now)
-│   │   └── twin_manager.py     # create/update/offline/save/load logic
-│   │
-│   ├── vulnerability/          # Module 3: rule-based vulnerability assessment
-│   │   ├── rules.py             # VulnerabilityFinding model + port/OS rules
-│   │   ├── cve_matcher.py       # version-string based CVE-candidate matching
-│   │   └── vulnerability_manager.py  # analyze_asset() / analyze_assets()
-│   │
-│   ├── risk/                   # Module 4: rule-based risk scoring
-│   │   ├── scoring.py           # scoring tables + risk-level thresholds
-│   │   └── risk_calculator.py   # calculate_asset_risk() / calculate_all_assets()
-│   │
-│   ├── dashboard/              # Module 5: Streamlit dashboard (visualization only)
-│   │   ├── dashboard.py         # main app: sidebar nav + all pages
-│   │   ├── api_client.py        # HTTP client for the existing Flask API
-│   │   ├── charts.py            # Plotly figure builders
-│   │   ├── components.py        # reusable UI building blocks (cards, badges)
-│   │   └── topology.py          # logical hub view + Module 6 knowledge graph rendering
-│   │
-│   ├── knowledge_graph/         # Module 6: graph foundation (NetworkX)
-│   │   ├── graph_builder.py      # Asset data -> typed NetworkX nodes/edges
-│   │   ├── graph_manager.py      # build/save/load/clear via MongoDBHandler
-│   │   └── graph_queries.py      # read-only lookups (no attack-path analysis)
-│   │
-│   └── database/
-│       └── mongodb.py          # the ONLY file that talks to MongoDB directly
-│
-├── assets/
-│   └── styles.css              # dark cyber-security theme for the dashboard
-│
-├── docs/
-│   └── mongo_schema.md         # full MongoDB collection reference
-├── data/                       # raw Nmap XML scan output is saved here
-├── tests/
-│   └── sample_test.py          # demo/test of the full twin sync logic
-│
-├── app.py                      # Flask entry point (Modules 1 + 2 API)
-├── run_dashboard.py            # convenience launcher for the dashboard
-├── requirements.txt
-└── README.md
+                                  [ Nmap XML Scans / Demo Fixtures ]
+                                                  │
+                                                  ▼
+                                       ┌───────────────────────┐
+                                       │  Nmap Parser & Schema │
+                                       │   Validation Layer    │
+                                       └──────────┬────────────┘
+                                                  │
+                                                  ▼
+       ┌────────────────────────┐      ┌───────────────────────┐      ┌────────────────────────┐
+       │   Evidence-Based CVE   │◄────┤  Digital Twin Engine  ├─────►│  Transparent Bounded  │
+       │    Matching Engine     │      │ (Graph & Asset State) │      │  Risk Intelligence    │
+       └────────────────────────┘      └──────────┬────────────┘      └────────────────────────┘
+                                                  │
+                   ┌──────────────────────────────┴──────────────────────────────┐
+                   ▼                                                             ▼
+       ┌────────────────────────┐                                    ┌────────────────────────┐
+       │ Offline AI Simulation  │                                    │ Centralized Role-Based │
+       │  (Q-Learning & Baselines)                                   │ Access Control (RBAC)  │
+       └────────────────────────┘                                    └────────────────────────┘
+                   │                                                             │
+                   ▼                                                             ▼
+       ┌────────────────────────┐                                    ┌────────────────────────┐
+       │ Executive HTML Reports │                                    │  Security Trust Layer  │
+       │ & Sanitized CSV Export │                                    │  (AES-GCM & Audit Log) │
+       └────────────────────────┘                                    └────────────────────────┘
 ```
 
-## 4. Module 1 — Discovery Engine
+The system comprises nine loosely coupled modules orchestrated by [`backend/core.py`](file:///C:/Users/dhanu/.gemini/antigravity/scratch/CyberTwinAI/backend/core.py):
+1. **Parser & Ingestion (`backend/nmap_parser.py`):** Ingests and validates network telemetry.
+2. **Topology & Graph Manager (`backend/topology.py`):** Maintains the NetworkX directed graph.
+3. **Vulnerability Matcher (`backend/vulnerability_matcher.py`):** Performs evidence-based CVE correlation.
+4. **Risk Intelligence (`backend/core.py`):** Calculates multi-factor deterministic risk scores.
+5. **Attack Simulator (`backend/ai/attack_simulator.py`):** Houses the Q-learning agent and baseline pathfinders.
+6. **Scenario Presets (`backend/scenarios.py`):** Provides 6 offline reproducible network topologies (including Routed Subnet Pivot).
+7. **RBAC & Data Protection (`backend/security/`):** Manages role policies, redaction, and audit logging.
+8. **Relational Storage (`backend/db_sqlite.py`):** Manages local persistence for scan snapshots.
+9. **Dashboard (`app.py` & `backend/styles.css`):** Multi-page high-contrast SOC dark theme UI.
 
-**Purpose:** find real devices on a network using Nmap and turn the
-result into clean Python dictionaries stored in MongoDB.
+---
 
-- **`scanner.py`** — runs `nmap -oX <file> -sV -O -T4 <target>` via
-  `subprocess`, saves raw XML to `data/`. Does not parse or store.
-- **`parser.py`** — reads that XML with `xml.etree.ElementTree` and
-  returns a list of dictionaries. Does not scan or store.
-- **`database.py`** — upserts those dictionaries into the `assets`
-  collection as a raw snapshot. Does not scan or parse.
-- **`main.py`** — orchestrates: Scan → Parse → Store → Return result.
+## 📡 5. Nmap Ingestion & Digital Twin Construction
 
-## 5. Module 2 — Digital Twin
+The ingestion pipeline converts unstructured network discovery files into a connected digital twin:
+1. **Validation & Sanitation:** Inspects input files for non-zero byte size, valid XML syntax, and required root `<nmaprun>` attributes.
+2. **Atomic Rollback:** If validation fails, any in-flight state mutations are aborted and the existing digital twin state is preserved unchanged.
+3. **Entity Extraction:** Hosts (`<host>`), IP addresses (`<address>`), MAC hardware addresses, open ports (`<port>`), and service banners (`<service name="..." product="..." version="...">`) are parsed.
+4. **Topology Synthesis:** Nodes are initialized with unique IDs (`asset:AST-...`, `subnet:...`). Directed edges represent subnet connectivity and hosted services.
 
-**Purpose:** convert raw discovery dictionaries into structured,
-stateful `Asset` objects, and keep that state accurate over repeated
-scans.
+---
 
-- **`asset.py` / `service.py` / `vulnerability.py` / `connection.py`**
-  — `@dataclass` data models with `to_dict()` / `from_dict()`.
-- **`twin_manager.py`** — `create_asset()`, `add_or_update_asset()`,
-  `mark_offline_assets()` (never auto-deletes — see its docstring),
-  and `sync_from_discovery()`, the single entry point tying a scan's
-  results into twin state.
+## 🔍 6. Vulnerability Matching & Risk Assessment
 
-## 6. Module 3 — Vulnerability Assessment
+### Tri-State Finding Classification
+- **CONFIRMED:** Matches where both the software product and the exact vulnerable version (or version range) are confirmed by service banners (e.g. `vsftpd 2.3.4` $\to$ CVE-2011-2523).
+- **POTENTIAL:** Matches where product names align but version evidence is ambiguous or absent. Labeled as `"Audit Required"`.
+- **UNVERIFIED:** Catalog rules where conditions are unmet; excluded from actionable attack risk.
 
-**Purpose:** identify likely vulnerabilities on each asset using
-rule-based matching only — no AI, no ML.
+### Deterministic Risk Formulation
+Host risk is calculated on an auditable, bounded $0\text{--}100$ scale:
+$$\text{Host Risk} = \min\left(100.0, (\text{VulnPts} + \text{PortExposurePts} + \text{CritServicePts}) \times \text{Importance} \times \text{Confidence} \times \text{Reachability}\right)$$
+- **$\text{VulnPts}$ (Max 55.0):** Derived from highest CVSS score. Confirmed findings receive full $5.5\times$ weight; Potential findings receive 50% weight ($2.75\times$).
+- **$\text{PortExposurePts}$ (Max 15.0):** $\min(\text{OpenPorts} \times 3.5, 15.0)$.
+- **$\text{CritServicePts}$ (+15.0):** Added if sensitive ports (21, 22, 23, 445, 3389, 3306, 6667) are listening.
+- **Multipliers:** Asset Criticality ($0.85\times$ to $1.25\times$), Reachability ($0.1\times$ to $1.0\times$), and Confidence ($0.0$ to $1.0$).
 
-- **`rules.py`** — the `VulnerabilityFinding` data shape, plus static
-  `PORT_RULES` (FTP/Telnet/HTTP/RDP) and `OS_PORT_COMBO_RULES`
-  (Windows + SMB → SMB Exposure).
-- **`cve_matcher.py`** — parses service version strings and flags
-  known-vulnerable versions (e.g. outdated Apache/OpenSSH, the
-  vsftpd 2.3.4 backdoor).
-- **`vulnerability_manager.py`** — `analyze_asset(asset)` and
-  `analyze_assets(asset_list)` run all rule checks and write the
-  results into `asset.vulnerabilities`, persisting via `TwinManager`.
+---
 
-## 7. Module 4 — Risk Assessment
+## 🤖 7. Q-Learning Simulation & Baseline Algorithms
 
-**Purpose:** calculate a 0–100 `risk_score` and a `risk_level` label
-for each asset, using the vulnerability findings from Module 3 plus
-open ports and OS.
+### Reinforcement Learning Agent
+- **State Representation:** Host location in topology and current privilege level (`NONE`, `USER`, `ROOT`).
+- **Action Space:** `DISCOVER`, `EXPLOIT_SERVICE`, `PIVOT_LATERAL`, `PRIVILEGE_ESCALATE`, `STOP`.
+- **Action Masking:** Prevents invalid actions (e.g., escalating privilege on a node without prior access).
+- **Deterministic Endpoints:** Enforces strictly distinct, validated entry and target nodes.
+- **Terminal States:** Categorized into `VALID_PATH_FOUND`, `NO_TOPOLOGICAL_PATH`, `AGENT_BUDGET_EXHAUSTED`, or `INVALID_CONFIGURATION`.
 
-- **`scoring.py`** — severity point values, port bonuses, the
-  Windows Server bonus, and the 4-tier risk-level thresholds
-  (Low/Medium/High/Critical).
-- **`risk_calculator.py`** — `calculate_asset_risk(asset)` and
-  `calculate_all_assets(asset_list)` compute and persist
-  `risk_score`/`risk_level` back onto each asset via `TwinManager`.
+### Algorithmic Baselines
+- **Breadth-First Search (BFS):** Computes unweighted minimum topological hop count.
+- **Dijkstra's Algorithm:** Minimizes cumulative link resistance across weighted edges.
+- **Q-Learning:** Maximizes learned cumulative reward, modeling multi-stage privilege accumulation.
 
-## 8. Module 5 — Dashboard
+---
 
-**Purpose:** visualize everything Modules 1–4 have already computed.
-The dashboard performs **no analysis of its own** — it only calls the
-existing, unmodified Flask API (`GET /health`, `POST /scan`,
-`GET /assets`, `GET /assets/<asset_id>`) and renders what comes back.
+## 🔒 8. RBAC & Data Protection
 
-- **`api_client.py`** — the only file that talks to the backend. Wraps
-  the four existing Flask endpoints, plus a separate read-only
-  MongoDB ping (`check_mongo_status`) used solely for the Settings
-  page's status indicator — it never reads asset data directly from
-  MongoDB.
-- **`charts.py`** — pure functions building Plotly figures (risk
-  gauge, risk-level pie, vulnerability severity bar, risk histogram,
-  ports-per-device bar, OS distribution pie, discovery timeline).
-- **`components.py`** — reusable presentation building blocks: metric
-  cards, status/risk/severity badges, page headers, service cards.
-- **`topology.py`** — builds a NetworkX graph and renders it with
-  Plotly. Since the backend's `connections` collection isn't
-  populated by any module yet, this draws an honestly-labeled
-  **logical hub topology** (one router/hub node connected to every
-  asset) rather than fabricating real network paths.
-- **`dashboard.py`** — the main app: sidebar navigation (Dashboard,
-  Assets, Services, Ports, Risk, Topology, Logs, Settings), the
-  "Refresh Scan" control (calls `POST /scan` then reloads), and an
-  optional 10-second auto-refresh.
+CyberTwinAI implements least-privilege role boundaries enforced at the backend:
+- **`ADMIN`:** Full system control. Can import scans, load scenarios, configure encryption, and view raw unredacted data.
+- **`ANALYST`:** Investigative authority. Can view topologies, execute attack simulations, run What-If defenses, and export reports. State-changing imports are locked.
+- **`VIEWER`:** Executive/compliance review. Read-only access to summarized dashboards. Sensitive IP and MAC addresses are automatically sanitized (`10.0.X.X (Redacted)`). Execution buttons are locked.
 
-Pages:
-| Page | Shows |
-|---|---|
-| **Dashboard** | KPI cards, risk gauge/pie, ports/OS/timeline/histogram charts, recent assets |
-| **Assets** | Searchable/filterable inventory table + full asset detail view (ports, services, vulnerabilities) |
-| **Services** | Every asset's services as icon cards, grouped by device |
-| **Ports** | A flat, searchable table of every open port across the network |
-| **Risk** | Gauge, progress bar, risk-level pie, vulnerability severity breakdown, risk histogram, top-5 riskiest assets |
-| **Topology** | Toggle between the Module 5 logical hub view and the Module 6 Knowledge Graph |
-| **Logs** | Last scan (this session), scan history, and Digital Twin update history sorted newest-first |
-| **Settings** | Backend URL, MongoDB status, Flask status, refresh interval |
+---
 
-## 9. Module 6 — Knowledge Graph
+## 🚀 9. Installation & Execution Instructions
 
-**Purpose:** represent relationships between devices, IPs, operating
-systems, ports, services, vulnerabilities, and risk levels using
-NetworkX. **Module 6 does not perform attack-path analysis or AI
-reasoning. It provides the graph foundation used by later modules**
-(7 — Attack Path Analysis, 8 — Simulation, 9 — AI Agent / Decision Engine).
+### Prerequisites
+- Python 3.10, 3.11, or 3.12 (Tested on Python 3.12.5).
+- Git.
 
-- **`graph_builder.py`** — `KnowledgeGraphBuilder` converts existing
-  `Asset` objects/dicts (from Modules 1–4) into typed NetworkX nodes
-  (`asset`, `ip`, `operating_system`, `port`, `service`,
-  `vulnerability`, `risk`) and relationship edges (`ASSET_HAS_IP`,
-  `ASSET_RUNS_OS`, `ASSET_EXPOSES_PORT`, `ASSET_RUNS_SERVICE`,
-  `ASSET_HAS_VULNERABILITY`, `ASSET_HAS_RISK`). It never invents
-  device-to-device connections — `ASSET_CONNECTED_TO_ASSET` edges are
-  only created when real connection records are explicitly supplied.
-- **`graph_manager.py`** — `KnowledgeGraphManager` builds the graph
-  from the current Digital Twin state (via the existing
-  `TwinManager`), and can save/load it through the existing
-  `MongoDBHandler` into a dedicated `knowledge_graph` collection, as
-  a plain serializable `{"nodes": [...], "edges": [...]}` document —
-  never a raw NetworkX object.
-- **`graph_queries.py`** — read-only lookups only: `get_asset_neighbors`,
-  `get_asset_services`, `get_asset_ports`, `get_asset_vulnerabilities`,
-  `get_high_risk_assets`, `get_assets_with_vulnerability`,
-  `get_nodes_by_type`, `get_edges_by_relationship`. No attack-path
-  finding, no exploitation, no recommendations.
-- **Dashboard integration:** the Topology page now offers both the
-  original Module 5 logical hub view and the real Module 6 Knowledge
-  Graph (fetched via `GET /knowledge-graph`), clearly labeled
-  "Knowledge Graph — Asset Relationships" and explicitly not
-  presented as physical network topology.
-- **Flask integration:** a new read-only `GET /knowledge-graph`
-  endpoint builds the graph fresh from the current twin state and
-  returns it as `{"nodes": [...], "edges": [...]}`. The four existing
-  endpoints are unchanged.
-
-## 10. Installation
-
-### 10.1 Python Environment
-
+### Setup Steps
 ```bash
-# from the CyberTwinAI project root
+# 1. Clone repository
+git clone https://github.com/dhanush-67/CyberTwinAI.git
+cd CyberTwinAI
+
+# 2. Create and activate virtual environment
+# On Windows PowerShell:
 python -m venv venv
+.\venv\Scripts\Activate.ps1
 
-# Windows
-venv\Scripts\activate
-
-# Mac/Linux
+# On Linux / macOS:
+python3 -m venv venv
 source venv/bin/activate
 
+# 3. Install dependencies
+pip install --upgrade pip
 pip install -r requirements.txt
+
+# 4. Launch the application
+streamlit run app.py
+```
+Open your browser at `http://localhost:8501`.
+
+---
+
+## 🧪 10. Test Commands & Verified Results
+
+All automated tests use Python's built-in `unittest` runner:
+
+### Run Phase 9 Integration Suite (8 Tests)
+```powershell
+.\venv\Scripts\python -m unittest tests/test_final_integration_phase9.py
+```
+**Actual Output:**
+```text
+........
+----------------------------------------------------------------------
+Ran 8 tests in 5.069s
+
+OK
 ```
 
-### 10.2 MongoDB Setup
+### Run Multi-Phase Regression Suite (34 Tests)
+```powershell
+.\venv\Scripts\python -m unittest tests/test_final_integration_phase9.py tests/test_attack_simulation_phase8.py tests/test_nmap_reliability_phase7.py tests/test_rbac_enforcement_phase6.py tests/test_reports_and_export_phase4.py
+```
+**Actual Output:**
+```text
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 28.856s
 
-1. Install MongoDB Community Server:
-   https://www.mongodb.com/try/download/community
-2. During setup, choose "Complete" install and tick "Install MongoDB
-   as a Service" so it starts automatically.
-3. Verify it's running:
-   - Windows: open **Services** app → find **MongoDB Server** → status
-     should be **Running**.
-   - Mac/Linux: `sudo systemctl status mongod`
-
-No manual database/collection creation is needed — `mongodb.py`
-creates the `cybertwin` database and its collections automatically the
-first time data is written.
-
-### 10.3 Nmap Installation
-
-1. Download Nmap: https://nmap.org/download.html
-2. Install it, making sure it's added to your system PATH.
-3. Verify: `nmap --version`
-4. **Permissions:** OS detection (`-O` flag) requires elevated
-   privileges (Windows: run terminal "as Administrator"; Mac/Linux:
-   run with `sudo`). Remove `-O` from `backend/discovery/scanner.py`
-   if you don't want to run elevated — scans still work, just without
-   OS guesses.
-
-### 10.4 Lab Target (what you scan)
-
-Do not scan networks or devices you don't own or have permission to
-scan. Use **VirtualBox** with a **Host-Only Network** adapter, a
-**Kali Linux** VM, and a **Metasploitable2** VM as your scan target.
-Find its IP inside the VM with `ifconfig`.
-
-## 11. How to Run
-
-**Start MongoDB first** (see 10.2), then from the project root:
-
-```bash
-# 1. Start the Flask backend
-python app.py
+OK
 ```
 
-In a second terminal:
+---
 
-```bash
-# 2. Launch the dashboard
-python run_dashboard.py
-```
+## ⚠️ 11. Limitations & Future Scope
 
-This opens the dashboard in your browser (typically
-`http://localhost:8501`). From the sidebar, enter a target IP/CIDR
-and click **🔄 Refresh Scan** to trigger `POST /scan` and populate the
-twin — every page updates automatically afterward. Visit the
-**Topology** page and switch to "Knowledge Graph — Asset
-Relationships" to see the Module 6 graph.
+### Current Limitations
+1. **Passive Banner Fingerprinting:** Service version matching depends on Nmap banner strings and CPEs. OS-level backported security patches that preserve the upstream version string cannot be identified without authenticated host package audits.
+2. **Topological Layer 2/3 Scope:** Reachability is modeled across subnet boundaries. Host-based firewalls (e.g. Windows Defender, local iptables rules) outside the twin model are not dynamically probed.
+3. **Offline In-Memory Simulation:** The RL attack simulator operates strictly on the digital twin graph. No real-world network packets or offensive payloads are transmitted.
 
-You can also drive the backend directly without the dashboard:
-```bash
-curl -X POST http://127.0.0.1:5000/scan \
-     -H "Content-Type: application/json" \
-     -d "{\"target\": \"192.168.56.101\"}"
-
-curl http://127.0.0.1:5000/assets
-curl http://127.0.0.1:5000/assets/192.168.56.101
-curl http://127.0.0.1:5000/knowledge-graph
-```
-
-### Testing without a live scan
-
-```bash
-python -m tests.sample_test
-python -m tests.test_knowledge_graph
-```
-
-`sample_test.py` simulates a full discovery-to-twin cycle (create two
-devices, update one, mark one offline) using fake data, so you can
-verify Module 1/2 logic without VirtualBox/Kali set up.
-`test_knowledge_graph.py` builds a Knowledge Graph from fake in-memory
-assets and asserts the expected nodes/edges exist — it needs no live
-scan, no Flask server, and no MongoDB connection.
-
-## 12. Expected Output
-
-`POST /scan` returns JSON like:
-```json
-{
-  "target": "192.168.56.101",
-  "devices_found": 1,
-  "assets": [
-    {
-      "asset_id": "192.168.56.101",
-      "hostname": null,
-      "ip_address": "192.168.56.101",
-      "operating_system": "Linux 2.6.X",
-      "device_type": "server",
-      "status": "online",
-      "ports": [21, 22, 80, 3306],
-      "vulnerabilities": [],
-      "risk_score": 25,
-      "risk_level": "Medium",
-      "...": "..."
-    }
-  ]
-}
-```
-
-`GET /knowledge-graph` returns:
-```json
-{
-  "nodes": [
-    {"id": "asset:192.168.56.101", "node_type": "asset", "label": "192.168.56.101", "...": "..."},
-    {"id": "port:80", "node_type": "port", "label": "80", "port": 80}
-  ],
-  "edges": [
-    {"source": "asset:192.168.56.101", "target": "port:80", "relationship": "ASSET_EXPOSES_PORT"}
-  ]
-}
-```
-
-The dashboard's **Dashboard** page shows this same data as KPI cards
-and charts; the **Assets** page lets you drill into any single asset;
-the **Topology** page can render the Knowledge Graph directly.
-
-## 13. Current Progress
-
-- [x] Module 1: Discovery Engine
-- [x] Module 2: Digital Twin
-- [x] Module 3: Vulnerability Assessment (rule-based)
-- [x] Module 4: Risk Assessment (rule-based)
-- [x] Module 5: Dashboard (Streamlit, visualization only)
-- [x] Module 6: Knowledge Graph (graph foundation only — no attack-path analysis)
-- [ ] Module 7: Attack Path Analysis
-- [ ] Module 8: Simulation
-- [ ] Module 9: Decision Engine / AI Agent
-
-## 14. Future Modules (not implemented — by design, per current scope)
-
-- **Attack Path Analysis** — will use the Module 6 Knowledge Graph +
-  known vulnerabilities to find possible attacker routes through the
-  network.
-- **Simulation** — controlled attack simulation, likely using
-  Metasploit against the lab VM, feeding results back into the twin.
-- **Decision Engine / AI Agent** — rule-based (and later ML-assisted)
-  recommendation logic, built entirely in your own Python — no
-  external AI frameworks, per project constraints.
+### Future Scope
+- **Active Credentialed Auditing:** Ingesting authenticated Linux/Windows software manifests (deb, rpm, MSI) to resolve backported patches.
+- **Deep Reinforcement Learning:** Extending discrete Q-tables to Deep Q-Networks (DQN) for complex networks exceeding 5,000 nodes.
+- **Automated SIEM / SOAR Ingestion:** Integrating streaming syslog/CEF events to dynamically update host states in real time.
+- **Cloud Infrastructure Mapping:** Native AWS/Azure VPC resource parsing via Terraform state or AWS Config.

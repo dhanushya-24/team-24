@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "episodes_trained": 100,
+  "trained_at": "2026-10-31 12:01:43",
+  "training_status": "TRAINED",
+  "hyperparameters": {
+    "alpha": 0.1,
+    "gamma": 0.9,
+    "epsilon": 0.2,
+    "seed": 42
+  },
+  "twin_fingerprint": "fp-1cc734ba74",
+  "twin_source": "",
+  "entry_node": "asset:AST-ATTACKER-192-168-56-100",
+  "target_node": "asset:AST-19216856101",
+  "asset_ids": [
+    "AST-ATTACKER-192-168-56-100",
+    "AST-19216856101"
+  ],
+  "q_table_entries": 7,
+  "q_table": {
+    "asset:AST-ATTACKER-192-168-56-100|asset:AST-ATTACKER-192-168-56-100|NONE|STOP": 0.9,
+    "asset:AST-ATTACKER-192-168-56-100|asset:AST-ATTACKER-192-168-56-100|NONE|ENUMERATE": 9.606,
+    "asset:AST-ATTACKER-192-168-56-100|asset:AST-ATTACKER-192-168-56-100|NONE|MOVE": 99.996,
+    "asset:AST-ATTACKER-192-168-56-100|asset:AST-ATTACKER-192-168-56-100|NONE|SIMULATED_EXPLOIT": 5.645,
+    "asset:AST-ATTACKER-192-168-56-100|asset:AST-ATTACKER-192-168-56-100|USER|STOP": 0.0,
+    "asset:AST-ATTACKER-192-168-56-100|asset:AST-ATTACKER-192-168-56-100|USER|PRIVILEGE_ESCALATION": 6.1,
+    "asset:AST-ATTACKER-192-168-56-100|asset:AST-ATTACKER-192-168-56-100|ADMIN|MOVE": 28.5
+  }
+}

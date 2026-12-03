@@ -1,0 +1,45 @@
+{
+  "scenario_assets_count": 3,
+  "benchmark_algorithms": [
+    {
+      "algorithm": "BFS (Breadth-First Search)",
+      "paradigm": "Unweighted Shortest Path Discovery",
+      "success": true,
+      "path_found": [
+        "AST-FLAT-01",
+        "AST-FLAT-03"
+      ],
+      "path_length": 2,
+      "execution_time_sec": 0.001,
+      "cost_or_reward": 1.0,
+      "research_utility": "Baseline topological connectivity check; ignores link costs and node vulnerabilities."
+    },
+    {
+      "algorithm": "Dijkstra (Shortest Path)",
+      "paradigm": "Weighted Minimum-Cost Path",
+      "success": true,
+      "path_found": [
+        "AST-FLAT-01",
+        "AST-FLAT-03"
+      ],
+      "path_length": 2,
+      "execution_time_sec": 0.0,
+      "cost_or_reward": 3.0,
+      "research_utility": "Finds minimum weight path across static edge weights; cannot adapt to privilege escalation or dynamic defense state changes."
+    },
+    {
+      "algorithm": "Q-Learning (Reinforcement Learning)",
+      "paradigm": "Sequential Decision-Making Policy",
+      "success": true,
+      "path_found": [
+        "AST-FLAT-01",
+        "AST-FLAT-03"
+      ],
+      "path_length": 2,
+      "execution_time_sec": 0.00102,
+      "cost_or_reward": 100.0,
+      "research_utility": "Learns optimal state-action policies under dynamic security conditions, reachability constraints, and privilege state transitions."
+    }
+  ],
+  "research_fairness_summary": "BFS and Dijkstra provide fast, exact graph solutions for unweighted and static weighted graphs. Q-Learning models dynamic state transitions (privileges, exploit attempts, defensive controls), learning an adaptive attack policy through interaction with the Digital Twin software model."
+}

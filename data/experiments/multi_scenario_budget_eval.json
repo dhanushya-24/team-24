@@ -1,0 +1,830 @@
+{
+  "Flat Unsegmented": {
+    "scenario_name": "Flat Unsegmented",
+    "scenario_key": "flat_network",
+    "asset_count": 3,
+    "entry_node": "asset:AST-FLAT-01",
+    "target_node": "asset:AST-FLAT-03",
+    "topologically_reachable": true,
+    "unreachability_reason": null,
+    "bfs": {
+      "target_reached": true,
+      "cost": 1.0,
+      "path": [
+        "AST-FLAT-01",
+        "AST-FLAT-03"
+      ],
+      "time_ms": 1.999
+    },
+    "dijkstra": {
+      "target_reached": true,
+      "cost": 3.0,
+      "path": [
+        "AST-FLAT-01",
+        "AST-FLAT-03"
+      ],
+      "time_ms": 2.995
+    },
+    "budget_evaluations": {
+      "50": {
+        "budget_episodes": 50,
+        "mean_success_rate": 100.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 104.0,
+        "std_reward": 8.94,
+        "mean_steps": 1.2,
+        "mean_train_time_sec": 0.0038,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.004
+          },
+          {
+            "seed": 101,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.0041
+          },
+          {
+            "seed": 2024,
+            "success_rate": 100.0,
+            "avg_reward": 120.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.0041
+          },
+          {
+            "seed": 777,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.003
+          },
+          {
+            "seed": 999,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.0039
+          }
+        ]
+      },
+      "100": {
+        "budget_episodes": 100,
+        "mean_success_rate": 100.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 104.0,
+        "std_reward": 8.94,
+        "mean_steps": 1.2,
+        "mean_train_time_sec": 0.0046,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.0051
+          },
+          {
+            "seed": 101,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.0039
+          },
+          {
+            "seed": 2024,
+            "success_rate": 100.0,
+            "avg_reward": 120.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.0061
+          },
+          {
+            "seed": 777,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.004
+          },
+          {
+            "seed": 999,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.004
+          }
+        ]
+      },
+      "500": {
+        "budget_episodes": 500,
+        "mean_success_rate": 100.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 104.0,
+        "std_reward": 8.94,
+        "mean_steps": 1.2,
+        "mean_train_time_sec": 0.0245,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.017
+          },
+          {
+            "seed": 101,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.0129
+          },
+          {
+            "seed": 2024,
+            "success_rate": 100.0,
+            "avg_reward": 120.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.0624
+          },
+          {
+            "seed": 777,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.0182
+          },
+          {
+            "seed": 999,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.0118
+          }
+        ]
+      }
+    },
+    "stabilization_status": "Stabilized (Policy Converged across All Budgets)"
+  },
+  "Enterprise Standard": {
+    "scenario_name": "Enterprise Standard",
+    "scenario_key": "segmented_network",
+    "asset_count": 3,
+    "entry_node": "asset:AST-SEG-01",
+    "target_node": "asset:AST-SEG-03",
+    "topologically_reachable": false,
+    "unreachability_reason": "Target unreachable from entry node (Network Segmentation / Security Isolation)",
+    "bfs": {
+      "target_reached": false,
+      "cost": null,
+      "path": [],
+      "time_ms": 1.021
+    },
+    "dijkstra": {
+      "target_reached": false,
+      "cost": null,
+      "path": [],
+      "time_ms": 0.0
+    },
+    "budget_evaluations": {
+      "50": {
+        "budget_episodes": 50,
+        "mean_success_rate": 0.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 15.0,
+        "std_reward": 0.0,
+        "mean_steps": 3.0,
+        "mean_train_time_sec": 0.0028,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 0.0,
+            "avg_reward": 15.0,
+            "avg_steps": 3.0,
+            "train_time_sec": 0.002
+          },
+          {
+            "seed": 101,
+            "success_rate": 0.0,
+            "avg_reward": 15.0,
+            "avg_steps": 3.0,
+            "train_time_sec": 0.003
+          },
+          {
+            "seed": 2024,
+            "success_rate": 0.0,
+            "avg_reward": 15.0,
+            "avg_steps": 3.0,
+            "train_time_sec": 0.002
+          },
+          {
+            "seed": 777,
+            "success_rate": 0.0,
+            "avg_reward": 15.0,
+            "avg_steps": 3.0,
+            "train_time_sec": 0.004
+          },
+          {
+            "seed": 999,
+            "success_rate": 0.0,
+            "avg_reward": 15.0,
+            "avg_steps": 3.0,
+            "train_time_sec": 0.003
+          }
+        ]
+      },
+      "100": {
+        "budget_episodes": 100,
+        "mean_success_rate": 0.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 15.0,
+        "std_reward": 0.0,
+        "mean_steps": 3.0,
+        "mean_train_time_sec": 0.0064,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 0.0,
+            "avg_reward": 15.0,
+            "avg_steps": 3.0,
+            "train_time_sec": 0.006
+          },
+          {
+            "seed": 101,
+            "success_rate": 0.0,
+            "avg_reward": 15.0,
+            "avg_steps": 3.0,
+            "train_time_sec": 0.007
+          },
+          {
+            "seed": 2024,
+            "success_rate": 0.0,
+            "avg_reward": 15.0,
+            "avg_steps": 3.0,
+            "train_time_sec": 0.006
+          },
+          {
+            "seed": 777,
+            "success_rate": 0.0,
+            "avg_reward": 15.0,
+            "avg_steps": 3.0,
+            "train_time_sec": 0.007
+          },
+          {
+            "seed": 999,
+            "success_rate": 0.0,
+            "avg_reward": 15.0,
+            "avg_steps": 3.0,
+            "train_time_sec": 0.006
+          }
+        ]
+      },
+      "500": {
+        "budget_episodes": 500,
+        "mean_success_rate": 0.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 19.4,
+        "std_reward": 0.55,
+        "mean_steps": 4.6,
+        "mean_train_time_sec": 0.037,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 0.0,
+            "avg_reward": 19.0,
+            "avg_steps": 5.0,
+            "train_time_sec": 0.039
+          },
+          {
+            "seed": 101,
+            "success_rate": 0.0,
+            "avg_reward": 20.0,
+            "avg_steps": 4.0,
+            "train_time_sec": 0.0468
+          },
+          {
+            "seed": 2024,
+            "success_rate": 0.0,
+            "avg_reward": 19.0,
+            "avg_steps": 5.0,
+            "train_time_sec": 0.035
+          },
+          {
+            "seed": 777,
+            "success_rate": 0.0,
+            "avg_reward": 20.0,
+            "avg_steps": 4.0,
+            "train_time_sec": 0.0304
+          },
+          {
+            "seed": 999,
+            "success_rate": 0.0,
+            "avg_reward": 19.0,
+            "avg_steps": 5.0,
+            "train_time_sec": 0.034
+          }
+        ]
+      }
+    },
+    "stabilization_status": "Consistently Unreachable (Network Segmentation Confirmed)"
+  },
+  "Metasploitable Lab": {
+    "scenario_name": "Metasploitable Lab",
+    "scenario_key": "vulnerable_web_server",
+    "asset_count": 2,
+    "entry_node": "asset:AST-VULN-01",
+    "target_node": "asset:AST-VULN-02",
+    "topologically_reachable": true,
+    "unreachability_reason": null,
+    "bfs": {
+      "target_reached": true,
+      "cost": 1.0,
+      "path": [
+        "AST-VULN-01",
+        "AST-VULN-02"
+      ],
+      "time_ms": 1.016
+    },
+    "dijkstra": {
+      "target_reached": true,
+      "cost": 3.0,
+      "path": [
+        "AST-VULN-01",
+        "AST-VULN-02"
+      ],
+      "time_ms": 1.001
+    },
+    "budget_evaluations": {
+      "50": {
+        "budget_episodes": 50,
+        "mean_success_rate": 100.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 104.0,
+        "std_reward": 8.94,
+        "mean_steps": 1.2,
+        "mean_train_time_sec": 0.0018,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.002
+          },
+          {
+            "seed": 101,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.001
+          },
+          {
+            "seed": 2024,
+            "success_rate": 100.0,
+            "avg_reward": 120.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.002
+          },
+          {
+            "seed": 777,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.001
+          },
+          {
+            "seed": 999,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.003
+          }
+        ]
+      },
+      "100": {
+        "budget_episodes": 100,
+        "mean_success_rate": 100.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 104.0,
+        "std_reward": 8.94,
+        "mean_steps": 1.2,
+        "mean_train_time_sec": 0.0036,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.003
+          },
+          {
+            "seed": 101,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.003
+          },
+          {
+            "seed": 2024,
+            "success_rate": 100.0,
+            "avg_reward": 120.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.004
+          },
+          {
+            "seed": 777,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.006
+          },
+          {
+            "seed": 999,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.002
+          }
+        ]
+      },
+      "500": {
+        "budget_episodes": 500,
+        "mean_success_rate": 100.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 104.0,
+        "std_reward": 8.94,
+        "mean_steps": 1.2,
+        "mean_train_time_sec": 0.0159,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.011
+          },
+          {
+            "seed": 101,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.0179
+          },
+          {
+            "seed": 2024,
+            "success_rate": 100.0,
+            "avg_reward": 120.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.0187
+          },
+          {
+            "seed": 777,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.013
+          },
+          {
+            "seed": 999,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.019
+          }
+        ]
+      }
+    },
+    "stabilization_status": "Stabilized (Policy Converged across All Budgets)"
+  },
+  "Compromised Workstation": {
+    "scenario_name": "Compromised Workstation",
+    "scenario_key": "compromised_workstation",
+    "asset_count": 2,
+    "entry_node": "asset:AST-COMP-01",
+    "target_node": "asset:AST-COMP-02",
+    "topologically_reachable": true,
+    "unreachability_reason": null,
+    "bfs": {
+      "target_reached": true,
+      "cost": 1.0,
+      "path": [
+        "AST-COMP-01",
+        "AST-COMP-02"
+      ],
+      "time_ms": 0.0
+    },
+    "dijkstra": {
+      "target_reached": true,
+      "cost": 3.0,
+      "path": [
+        "AST-COMP-01",
+        "AST-COMP-02"
+      ],
+      "time_ms": 0.997
+    },
+    "budget_evaluations": {
+      "50": {
+        "budget_episodes": 50,
+        "mean_success_rate": 100.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 104.0,
+        "std_reward": 8.94,
+        "mean_steps": 1.2,
+        "mean_train_time_sec": 0.0012,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.001
+          },
+          {
+            "seed": 101,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.001
+          },
+          {
+            "seed": 2024,
+            "success_rate": 100.0,
+            "avg_reward": 120.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.002
+          },
+          {
+            "seed": 777,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.001
+          },
+          {
+            "seed": 999,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.001
+          }
+        ]
+      },
+      "100": {
+        "budget_episodes": 100,
+        "mean_success_rate": 100.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 104.0,
+        "std_reward": 8.94,
+        "mean_steps": 1.2,
+        "mean_train_time_sec": 0.003,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.004
+          },
+          {
+            "seed": 101,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.002
+          },
+          {
+            "seed": 2024,
+            "success_rate": 100.0,
+            "avg_reward": 120.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.003
+          },
+          {
+            "seed": 777,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.003
+          },
+          {
+            "seed": 999,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.003
+          }
+        ]
+      },
+      "500": {
+        "budget_episodes": 500,
+        "mean_success_rate": 100.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 104.0,
+        "std_reward": 8.94,
+        "mean_steps": 1.2,
+        "mean_train_time_sec": 0.0187,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.0222
+          },
+          {
+            "seed": 101,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.0208
+          },
+          {
+            "seed": 2024,
+            "success_rate": 100.0,
+            "avg_reward": 120.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.0294
+          },
+          {
+            "seed": 777,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.011
+          },
+          {
+            "seed": 999,
+            "success_rate": 100.0,
+            "avg_reward": 100.0,
+            "avg_steps": 1.0,
+            "train_time_sec": 0.0104
+          }
+        ]
+      }
+    },
+    "stabilization_status": "Stabilized (Policy Converged across All Budgets)"
+  },
+  "Zero Trust Segmentation": {
+    "scenario_name": "Zero Trust Segmentation",
+    "scenario_key": "protected_database",
+    "asset_count": 2,
+    "entry_node": "asset:AST-PROT-01",
+    "target_node": "asset:AST-PROT-02",
+    "topologically_reachable": false,
+    "unreachability_reason": "Target unreachable from entry node (Network Segmentation / Security Isolation)",
+    "bfs": {
+      "target_reached": false,
+      "cost": null,
+      "path": [],
+      "time_ms": 0.998
+    },
+    "dijkstra": {
+      "target_reached": false,
+      "cost": null,
+      "path": [],
+      "time_ms": 0.993
+    },
+    "budget_evaluations": {
+      "50": {
+        "budget_episodes": 50,
+        "mean_success_rate": 0.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 5.0,
+        "std_reward": 0.0,
+        "mean_steps": 2.0,
+        "mean_train_time_sec": 0.0026,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.005
+          },
+          {
+            "seed": 101,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.003
+          },
+          {
+            "seed": 2024,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.002
+          },
+          {
+            "seed": 777,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.002
+          },
+          {
+            "seed": 999,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.001
+          }
+        ]
+      },
+      "100": {
+        "budget_episodes": 100,
+        "mean_success_rate": 0.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 5.0,
+        "std_reward": 0.0,
+        "mean_steps": 2.0,
+        "mean_train_time_sec": 0.0034,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.0045
+          },
+          {
+            "seed": 101,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.003
+          },
+          {
+            "seed": 2024,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.002
+          },
+          {
+            "seed": 777,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.0045
+          },
+          {
+            "seed": 999,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.003
+          }
+        ]
+      },
+      "500": {
+        "budget_episodes": 500,
+        "mean_success_rate": 0.0,
+        "std_success_rate": 0.0,
+        "mean_reward": 5.0,
+        "std_reward": 0.0,
+        "mean_steps": 2.0,
+        "mean_train_time_sec": 0.0172,
+        "seed_runs": [
+          {
+            "seed": 42,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.014
+          },
+          {
+            "seed": 101,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.017
+          },
+          {
+            "seed": 2024,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.027
+          },
+          {
+            "seed": 777,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.014
+          },
+          {
+            "seed": 999,
+            "success_rate": 0.0,
+            "avg_reward": 5.0,
+            "avg_steps": 2.0,
+            "train_time_sec": 0.014
+          }
+        ]
+      }
+    },
+    "stabilization_status": "Consistently Unreachable (Network Segmentation Confirmed)"
+  }
+}

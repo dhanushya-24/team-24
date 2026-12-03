@@ -1,0 +1,53 @@
+{
+  "random_seed": 42,
+  "hyperparameters": {
+    "episodes": 20,
+    "alpha": 0.1,
+    "gamma": 0.9,
+    "initial_epsilon": 0.2,
+    "final_epsilon": 0.01,
+    "epsilon_decay": 0.0095
+  },
+  "training_metrics": {
+    "total_episodes": 20,
+    "successful_attack_episodes": 0,
+    "failed_attack_episodes": 20,
+    "training_success_rate": 0.0,
+    "average_reward": 16.2,
+    "max_reward": 55.0,
+    "min_reward": 0.0,
+    "average_steps": 3.0,
+    "shortest_successful_path": 0,
+    "longest_successful_path": 0,
+    "training_time_sec": 0.0,
+    "rewards_per_episode": [
+      0.0,
+      14.0,
+      20.0,
+      15.0,
+      10.0,
+      15.0,
+      55.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0
+    ]
+  },
+  "evaluation_metrics": {
+    "evaluation_episodes": 20,
+    "evaluation_success_rate": 0.0,
+    "evaluation_average_reward": 15.0,
+    "evaluation_average_steps": 3.0,
+    "evaluation_time_sec": 0.001
+  }
+}

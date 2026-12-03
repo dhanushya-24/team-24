@@ -1,0 +1,26 @@
+{
+  "vulnerabilities": [
+    {
+      "cve_id": "CVE-2024-21626",
+      "asset_id": "AST-19216856101",
+      "title": "runC Container Breakout Vulnerability",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "affected_service": "docker",
+      "affected_version": "24.0.7",
+      "hostname": "metasploitable.localdomain",
+      "ip_address": "192.168.56.101"
+    },
+    {
+      "cve_id": "CVE-2023-38606",
+      "asset_id": "AST-19216856101",
+      "title": "Kernel Memory Corruption RCE",
+      "severity": "High",
+      "cvss": 8.8,
+      "affected_service": "kernel",
+      "affected_version": "5.15.0",
+      "hostname": "metasploitable.localdomain",
+      "ip_address": "192.168.56.101"
+    }
+  ]
+}

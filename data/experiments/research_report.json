@@ -1,0 +1,511 @@
+{
+  "title": "CyberTwinAI Research & Experimental Evaluation Report",
+  "timestamp": "2026-10-31 12:02:46",
+  "1_experimental_setup": {
+    "active_scenario_assets": 2,
+    "q_learning_hyperparameters": {
+      "episodes": 100,
+      "alpha": 0.1,
+      "gamma": 0.9,
+      "initial_epsilon": 0.2,
+      "final_epsilon": 0.01,
+      "epsilon_decay": 0.0019
+    },
+    "random_seed": 42
+  },
+  "2_training_results": {
+    "total_episodes": 100,
+    "successful_attack_episodes": 97,
+    "failed_attack_episodes": 3,
+    "training_success_rate": 97.0,
+    "average_reward": 99.25,
+    "max_reward": 195.0,
+    "min_reward": 0.0,
+    "average_steps": 1.08,
+    "shortest_successful_path": 1,
+    "longest_successful_path": 3,
+    "training_time_sec": 0.005,
+    "rewards_per_episode": [
+      0.0,
+      105.0,
+      0.0,
+      100.0,
+      105.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      20.0,
+      100.0,
+      100.0,
+      195.0,
+      105.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      195.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "3_evaluation_results": {
+    "evaluation_episodes": 20,
+    "evaluation_success_rate": 100.0,
+    "evaluation_average_reward": 100.0,
+    "evaluation_average_steps": 1.0,
+    "evaluation_time_sec": 0.001
+  },
+  "4_algorithm_comparison": {
+    "scenario_assets_count": 2,
+    "benchmark_algorithms": [
+      {
+        "algorithm": "BFS (Breadth-First Search)",
+        "paradigm": "Unweighted Shortest Path Discovery",
+        "success": true,
+        "path_found": [
+          "AST-ATTACKER-192-168-56-100",
+          "AST-19216856101"
+        ],
+        "path_length": 2,
+        "execution_time_sec": 0.00499,
+        "cost_or_reward": 1.0,
+        "research_utility": "Baseline topological connectivity check; ignores link costs and node vulnerabilities."
+      },
+      {
+        "algorithm": "Dijkstra (Shortest Path)",
+        "paradigm": "Weighted Minimum-Cost Path",
+        "success": true,
+        "path_found": [
+          "AST-ATTACKER-192-168-56-100",
+          "AST-19216856101"
+        ],
+        "path_length": 2,
+        "execution_time_sec": 0.00537,
+        "cost_or_reward": 3.0,
+        "research_utility": "Finds minimum weight path across static edge weights; cannot adapt to privilege escalation or dynamic defense state changes."
+      },
+      {
+        "algorithm": "Q-Learning (Reinforcement Learning)",
+        "paradigm": "Sequential Decision-Making Policy",
+        "success": true,
+        "path_found": [
+          "AST-ATTACKER-192-168-56-100",
+          "AST-19216856101"
+        ],
+        "path_length": 2,
+        "execution_time_sec": 0.00432,
+        "cost_or_reward": 100.0,
+        "research_utility": "Learns optimal state-action policies under dynamic security conditions, reachability constraints, and privilege state transitions."
+      }
+    ],
+    "research_fairness_summary": "BFS and Dijkstra provide fast, exact graph solutions for unweighted and static weighted graphs. Q-Learning models dynamic state transitions (privileges, exploit attempts, defensive controls), learning an adaptive attack policy through interaction with the Digital Twin software model."
+  },
+  "5_scenario_evaluations": {
+    "Flat Unsegmented": {
+      "scenario_key": "flat_network",
+      "asset_count": 3,
+      "vulnerability_count": 5,
+      "average_risk_score": 61.97,
+      "bfs_target_reached": true,
+      "dijkstra_target_reached": true,
+      "qlearning_success_rate": 100.0,
+      "qlearning_avg_reward": 195.0,
+      "attack_paths_count": 3,
+      "ranked_defense_recommendations": [
+        {
+          "priority": 1,
+          "action": "Patch CVE-2023-38606 on gateway-router.local",
+          "type": "PATCH_VULNERABILITY",
+          "target_asset": "gateway-router.local",
+          "target_asset_id": "AST-FLAT-01",
+          "cve_id": "CVE-2023-38606",
+          "paths_broken": 0,
+          "risk_reduction": 0.9,
+          "reason": "Patch vulnerability CVE-2023-38606 on service 'SSH' (gateway-router.local) because it carries a CVSS score of 8.6/10.0 and allows unauthenticated remote exploit access in key attack paths."
+        },
+        {
+          "priority": 2,
+          "action": "Close Port 22 (SSH) on gateway-router.local",
+          "type": "CLOSE_PORT",
+          "target_asset": "gateway-router.local",
+          "target_asset_id": "AST-FLAT-01",
+          "port": 22,
+          "paths_broken": 0,
+          "risk_reduction": 16.2,
+          "reason": "Restrict public exposure of Port 22 on gateway-router.local because listening administrative ports allow remote lateral traversal and brute-force penetration across subnets."
+        },
+        {
+          "priority": 3,
+          "action": "Isolate Host internal-webserver.local from Subnet",
+          "type": "ISOLATE_HOST",
+          "target_asset": "internal-webserver.local",
+          "target_asset_id": "AST-FLAT-03",
+          "paths_broken": 2,
+          "risk_reduction": 17.1,
+          "reason": "Isolate host internal-webserver.local into a quarantined VLAN segment because its elevated risk level allows it to function as a lateral pivot hop into core internal assets."
+        }
+      ],
+      "what_if_evaluations": [
+        {
+          "scenario": "Flat Unsegmented",
+          "defense_action": "PATCH_VULNERABILITY",
+          "target": "gateway-router.local",
+          "parameter": "CVE-2023-38606",
+          "risk_before": 62.0,
+          "risk_after": 61.1,
+          "risk_reduction": 0.9,
+          "attack_paths_before": 3,
+          "attack_paths_after": 1,
+          "paths_broken": 0,
+          "critical_paths_broken": 0
+        },
+        {
+          "scenario": "Flat Unsegmented",
+          "defense_action": "CLOSE_PORT",
+          "target": "gateway-router.local",
+          "parameter": "Port 80",
+          "risk_before": 62.0,
+          "risk_after": 51.6,
+          "risk_reduction": 10.4,
+          "attack_paths_before": 3,
+          "attack_paths_after": 3,
+          "paths_broken": 0,
+          "critical_paths_broken": 0
+        }
+      ]
+    },
+    "Enterprise Standard": {
+      "scenario_key": "segmented_network",
+      "asset_count": 3,
+      "vulnerability_count": 0,
+      "average_risk_score": 4.9,
+      "bfs_target_reached": false,
+      "dijkstra_target_reached": false,
+      "qlearning_success_rate": 0.0,
+      "qlearning_avg_reward": 15.0,
+      "attack_paths_count": 1,
+      "ranked_defense_recommendations": [],
+      "what_if_evaluations": [
+        {
+          "scenario": "Enterprise Standard",
+          "defense_action": "CLOSE_PORT",
+          "target": "firewall-gateway.local",
+          "parameter": "Port 80",
+          "risk_before": 4.9,
+          "risk_after": 4.9,
+          "risk_reduction": 0.0,
+          "attack_paths_before": 1,
+          "attack_paths_after": 3,
+          "paths_broken": 0,
+          "critical_paths_broken": 0
+        }
+      ]
+    },
+    "Metasploitable Lab": {
+      "scenario_key": "vulnerable_web_server",
+      "asset_count": 2,
+      "vulnerability_count": 8,
+      "average_risk_score": 71.05,
+      "bfs_target_reached": true,
+      "dijkstra_target_reached": true,
+      "qlearning_success_rate": 100.0,
+      "qlearning_avg_reward": 195.0,
+      "attack_paths_count": 1,
+      "ranked_defense_recommendations": [
+        {
+          "priority": 1,
+          "action": "Patch CVE-2023-38606 on attacker-entry-pc.local",
+          "type": "PATCH_VULNERABILITY",
+          "target_asset": "attacker-entry-pc.local",
+          "target_asset_id": "AST-VULN-01",
+          "cve_id": "CVE-2023-38606",
+          "paths_broken": 0,
+          "risk_reduction": 1.0,
+          "reason": "Patch vulnerability CVE-2023-38606 on service 'SSH' (attacker-entry-pc.local) because it carries a CVSS score of 8.6/10.0 and allows unauthenticated remote exploit access in key attack paths."
+        },
+        {
+          "priority": 2,
+          "action": "Close Port 22 (SSH) on attacker-entry-pc.local",
+          "type": "CLOSE_PORT",
+          "target_asset": "attacker-entry-pc.local",
+          "target_asset_id": "AST-VULN-01",
+          "port": 22,
+          "paths_broken": 0,
+          "risk_reduction": 21.0,
+          "reason": "Restrict public exposure of Port 22 on attacker-entry-pc.local because listening administrative ports allow remote lateral traversal and brute-force penetration across subnets."
+        },
+        {
+          "priority": 3,
+          "action": "Isolate Host metasploitable2.local from Subnet",
+          "type": "ISOLATE_HOST",
+          "target_asset": "metasploitable2.local",
+          "target_asset_id": "AST-VULN-02",
+          "paths_broken": 0,
+          "risk_reduction": 28.9,
+          "reason": "Isolate host metasploitable2.local into a quarantined VLAN segment because its elevated risk level allows it to function as a lateral pivot hop into core internal assets."
+        }
+      ],
+      "what_if_evaluations": [
+        {
+          "scenario": "Metasploitable Lab",
+          "defense_action": "PATCH_VULNERABILITY",
+          "target": "attacker-entry-pc.local",
+          "parameter": "CVE-2023-38606",
+          "risk_before": 71.0,
+          "risk_after": 70.0,
+          "risk_reduction": 1.0,
+          "attack_paths_before": 1,
+          "attack_paths_after": 1,
+          "paths_broken": 0,
+          "critical_paths_broken": 0
+        },
+        {
+          "scenario": "Metasploitable Lab",
+          "defense_action": "CLOSE_PORT",
+          "target": "attacker-entry-pc.local",
+          "parameter": "Port 80",
+          "risk_before": 71.0,
+          "risk_after": 59.2,
+          "risk_reduction": 11.8,
+          "attack_paths_before": 1,
+          "attack_paths_after": 3,
+          "paths_broken": 0,
+          "critical_paths_broken": 0
+        }
+      ]
+    },
+    "Compromised Workstation": {
+      "scenario_key": "compromised_workstation",
+      "asset_count": 2,
+      "vulnerability_count": 1,
+      "average_risk_score": 25.8,
+      "bfs_target_reached": true,
+      "dijkstra_target_reached": true,
+      "qlearning_success_rate": 100.0,
+      "qlearning_avg_reward": 100.0,
+      "attack_paths_count": 1,
+      "ranked_defense_recommendations": [
+        {
+          "priority": 2,
+          "action": "Close Port 445 (SMB) on finance-pc-04.local",
+          "type": "CLOSE_PORT",
+          "target_asset": "finance-pc-04.local",
+          "target_asset_id": "AST-COMP-01",
+          "port": 445,
+          "paths_broken": 0,
+          "risk_reduction": 21.4,
+          "reason": "Restrict public exposure of Port 445 on finance-pc-04.local because listening administrative ports allow remote lateral traversal and brute-force penetration across subnets."
+        }
+      ],
+      "what_if_evaluations": [
+        {
+          "scenario": "Compromised Workstation",
+          "defense_action": "PATCH_VULNERABILITY",
+          "target": "finance-pc-04.local",
+          "parameter": "CVE-2023-28252",
+          "risk_before": 25.8,
+          "risk_after": 15.1,
+          "risk_reduction": 10.7,
+          "attack_paths_before": 1,
+          "attack_paths_after": 1,
+          "paths_broken": 0,
+          "critical_paths_broken": 0
+        },
+        {
+          "scenario": "Compromised Workstation",
+          "defense_action": "CLOSE_PORT",
+          "target": "finance-pc-04.local",
+          "parameter": "Port 80",
+          "risk_before": 25.8,
+          "risk_after": 15.1,
+          "risk_reduction": 10.7,
+          "attack_paths_before": 1,
+          "attack_paths_after": 3,
+          "paths_broken": 0,
+          "critical_paths_broken": 0
+        }
+      ]
+    },
+    "Zero Trust Segmentation": {
+      "scenario_key": "protected_database",
+      "asset_count": 2,
+      "vulnerability_count": 0,
+      "average_risk_score": 2.2,
+      "bfs_target_reached": false,
+      "dijkstra_target_reached": false,
+      "qlearning_success_rate": 0.0,
+      "qlearning_avg_reward": 5.0,
+      "attack_paths_count": 0,
+      "ranked_defense_recommendations": [],
+      "what_if_evaluations": [
+        {
+          "scenario": "Zero Trust Segmentation",
+          "defense_action": "CLOSE_PORT",
+          "target": "app-gateway-01.local",
+          "parameter": "Port 80",
+          "risk_before": 2.2,
+          "risk_after": 2.2,
+          "risk_reduction": 0.0,
+          "attack_paths_before": 0,
+          "attack_paths_after": 1,
+          "paths_broken": 1,
+          "critical_paths_broken": 1
+        }
+      ]
+    }
+  },
+  "6_scalability_benchmark": [
+    {
+      "asset_count": 10,
+      "node_count": 65,
+      "edge_count": 99,
+      "twin_construction_time_sec": 0.0,
+      "graph_construction_time_sec": 0.00613,
+      "reachability_calculation_time_sec": 0.0,
+      "bfs_time_sec": 0.009,
+      "dijkstra_time_sec": 0.01,
+      "q_learning_training_time_sec": 0.00701,
+      "q_learning_evaluation_time_sec": 0.0,
+      "total_benchmark_time_sec": 0.0321
+    },
+    {
+      "asset_count": 25,
+      "node_count": 160,
+      "edge_count": 323,
+      "twin_construction_time_sec": 0.00098,
+      "graph_construction_time_sec": 0.0304,
+      "reachability_calculation_time_sec": 0.0,
+      "bfs_time_sec": 0.05849,
+      "dijkstra_time_sec": 0.05685,
+      "q_learning_training_time_sec": 0.05036,
+      "q_learning_evaluation_time_sec": 0.001,
+      "total_benchmark_time_sec": 0.1981
+    },
+    {
+      "asset_count": 50,
+      "node_count": 318,
+      "edge_count": 896,
+      "twin_construction_time_sec": 0.003,
+      "graph_construction_time_sec": 0.20228,
+      "reachability_calculation_time_sec": 0.0,
+      "bfs_time_sec": 0.25882,
+      "dijkstra_time_sec": 0.18256,
+      "q_learning_training_time_sec": 0.11119,
+      "q_learning_evaluation_time_sec": 0.0,
+      "total_benchmark_time_sec": 0.7579
+    },
+    {
+      "asset_count": 100,
+      "node_count": 635,
+      "edge_count": 2793,
+      "twin_construction_time_sec": 0.0,
+      "graph_construction_time_sec": 0.43171,
+      "reachability_calculation_time_sec": 0.0,
+      "bfs_time_sec": 0.88765,
+      "dijkstra_time_sec": 0.88688,
+      "q_learning_training_time_sec": 0.37973,
+      "q_learning_evaluation_time_sec": 0.00101,
+      "total_benchmark_time_sec": 2.587
+    },
+    {
+      "asset_count": 250,
+      "node_count": 1585,
+      "edge_count": 14483,
+      "twin_construction_time_sec": 0.003,
+      "graph_construction_time_sec": 2.77403,
+      "reachability_calculation_time_sec": 0.0,
+      "bfs_time_sec": 5.04922,
+      "dijkstra_time_sec": 5.32461,
+      "q_learning_training_time_sec": 2.90207,
+      "q_learning_evaluation_time_sec": 0.00401,
+      "total_benchmark_time_sec": 16.0569
+    }
+  ],
+  "7_technical_limitations": [
+    "Tabular Q-learning state space grows exponentially with large asset counts; deep reinforcement learning (DQN/PPO) or state abstraction is required for massive networks.",
+    "Nmap XML ingestion provides periodic state discovery updates rather than real-time continuous packet streaming.",
+    "CVSS and vulnerability matching models simulated exploitable conditions based on software metadata; the system performs no active socket exploitation.",
+    "Synthetic scalability networks use simplified subnet models and cannot capture all edge configurations of physical enterprise topologies.",
+    "Reinforcement learning policy convergence depends on reward function design, exploration decay rate, and network connectivity density."
+  ]
+}

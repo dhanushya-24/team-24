@@ -1,0 +1,25 @@
+{
+  "assets": [
+    {
+      "asset_id": "AST-CFG-01",
+      "hostname": "core-firewall.local",
+      "ip_address": "10.0.0.1",
+      "mac_address": "00:50:56:AA:BB:CC",
+      "device_type": "Router",
+      "os": "PFSense 2.7.0",
+      "status": "Online",
+      "importance": "Critical",
+      "data_source": "NETWORK_CONFIG",
+      "ports": [
+        {"port": 443, "protocol": "TCP", "state": "Open", "service": "HTTPS", "version": "PFSense WebGUI"},
+        {"port": 22, "protocol": "TCP", "state": "Open", "service": "SSH", "version": "OpenSSH 8.8"}
+      ]
+    }
+  ],
+  "connections": [
+    {"from_asset": "AST-CFG-01", "to_asset": "AST-19216856101", "protocol": "TCP", "port": 80, "status": "ALLOWED"}
+  ],
+  "firewall_rules": [
+    {"rule_id": "FW-001", "action": "ALLOW", "src": "10.0.0.0/24", "dst": "192.168.56.0/24", "port": 80}
+  ]
+}
